@@ -1,0 +1,6 @@
+{
+    "packages": ["requests","matplotlib"],
+  "files": {
+    "./fichier.csv": "./fichier.csv"
+  }
+}
