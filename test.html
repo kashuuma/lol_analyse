@@ -1,6 +1,19 @@
-<div class='d-flex justify-content-around text-center align-items-center {'bg-success' if data['Win'][val]=='True' else 'bg-danger'} p-3 m-3 '>\
-    <img src='https://ddragon.leagueoflegends.com/cdn/14.3.1/img/champion/{data['Perso'][val]}.png' class='img-fluid rounded' />\
-    <p>{data['Kills'][val]+'/'+data['Morts'][val]+'/'+data['Assistes'][val]+' | '+str(round(((int(data['Kills'][val])+int(data['Assistes'][val]))/int(data['Morts'][val])),2))}</p>\
+<!-- La page ou je crée les outputs pour ensuite les mettre dans le main -->
+
+
+<!-- 1 crée les parties -->
+<div class='row d-flex justify-content-around text-center align-items-center {'bg-success' if data['Win'][val]=='True' else 'bg-danger'} p-3 m-3 '>\
+    <img src='https://ddragon.leagueoflegends.com/cdn/14.3.1/img/champion/{data['Perso'][val]}.png' class='img-fluid rounded col-4' />\
+    <p class='col-4'>{data['Kills'][val]+'/'+data['Morts'][val]+'/'+data['Assistes'][val]+' | '+str(round(((int(data['Kills'][val])+int(data['Assistes'][val]))/int(data['Morts'][val])),2))}</p>\
+    <div class='row col-4' id='game_{val}'></div>
 </div>
 
-<!-- La page ou je crée les outputs pour ensuite les mettre dans le main -->
+<!-- 1.1 crée les stuffs -->
+
+
+
+<img src='https://ddragon.leagueoflegends.com/cdn/16.4.1/img/item/{data[f'Item{x}'][val]}.png' alt='item {x} de la game {val}' class='col-4 m-0 '>
+
+
+<!-- 2 les plt -->
+ <div class='d-flex align-items-center justify-content-center' id='Winrate'></div>

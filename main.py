@@ -156,6 +156,16 @@ def creation_data(pseudo: str = "kashuuuma#5682") -> None:
         match_data = get_match_data(region, ids, api_key)
         about = get_data_about(match_data, puuid)
         # On stocke uniquement les colonnes utiles pour l'analyse
+        items = [
+            about["item0"],
+            about["item1"],
+            about["item2"],
+            about["item3"],
+            about["item4"],
+            about["item5"],
+            about["item6"]
+        ]
+
         data[ids] = [
             match_data["info"]["gameId"],
             about["win"],
@@ -166,13 +176,14 @@ def creation_data(pseudo: str = "kashuuuma#5682") -> None:
             about["lane"],
             about["totalDamageDealtToChampions"],
             about["totalMinionsKilled"] + about["totalAllyJungleMinionsKilled"],
-            str((match_data["info"]["gameEndTimestamp"] - match_data["info"]["gameStartTimestamp"]) // 60000) + "min"
+            str((match_data["info"]["gameEndTimestamp"] - match_data["info"]["gameStartTimestamp"]) // 60000) + "min",
+            *items
         ]
 
     # Écriture du CSV avec en-têtes
     with open("fichier.csv", "w") as f:
         writer = csv.writer(f)
-        writer.writerow(["Type", "Win", "Perso", "Kills", "Morts", "Assistes", "Roles", "Dégats", "CS", "Duree Game"])
+        writer.writerow(["Type", "Win", "Perso", "Kills", "Morts", "Assistes", "Roles", "Dégats", "CS", "Duree Game","Item0", "Item1", "Item2", "Item3", "Item4", "Item5", "Item6"])
         for v in data.values():
             writer.writerow(v)
 
@@ -301,7 +312,8 @@ def kill_par_games(data: dict[str, list]) -> None:
     for spine in ax.spines.values():
         spine.set_edgecolor("#4f545c")
 
-    document.querySelector("#output").innerHTML = fig_to_img(fig)
+    document.querySelector("#output").innerHTML = "<div class='d-flex align-items-center justify-content-center' id='kda'></div>"
+    document.querySelector("#kda").innerHTML = fig_to_img(fig)
 
 
 def winrate(data: dict[str, list]) -> None:
@@ -338,7 +350,8 @@ def winrate(data: dict[str, list]) -> None:
         textprops={"color": "white"}
     )
     ax.set_title("Winrate", color="white")
-    document.querySelector("#output").innerHTML = fig_to_img(fig)
+    document.querySelector("#output").innerHTML = "<div class='d-flex align-items-center justify-content-center' id='Winrate'></div>"
+    document.querySelector("#Winrate").innerHTML = fig_to_img(fig)
 
 
 def affiche_champion(data: dict[str, list]) -> None:
@@ -370,22 +383,49 @@ def affiche_champion(data: dict[str, list]) -> None:
     >>> affiche_champion(data)
     # Affiche les cards dans #output
     """
+    req = "https://ddragon.leagueoflegends.com/api/versions.json"
+    version = requests.get(req).json()[0]
+
     document.querySelector("#output").innerHTML = "<div id='champion'></div>"
 
     for val in range(len(data["Perso"])):
-        # Calcul du ratio KDA : (kills + assists) / deaths
-        kda = round((int(data["Kills"][val]) + int(data["Assistes"][val])) / int(data["Morts"][val]), 2)
-        kda_str = data["Kills"][val] + "/" + data["Morts"][val] + "/" + data["Assistes"][val] + " | " + str(kda)
 
-        # Couleur de fond selon victoire ou défaite
+        # --- Calcul KDA ---
+        kills = int(data["Kills"][val])
+        deaths = int(data["Morts"][val])
+        assists = int(data["Assistes"][val])
+
+        kda = round((kills + assists) / (1 if deaths == 0 else deaths), 2)
+        kda_str = f"{kills}/{deaths}/{assists} | {kda}"
+
+        # --- Couleur victoire / défaite ---
         bg = "bg-success" if data["Win"][val] == "True" else "bg-danger"
 
+        # --- Bloc principal ---
         document.querySelector("#champion").innerHTML += (
             f"<div class='d-flex justify-content-around text-center align-items-center {bg} p-3 m-3'>"
-            f"  <img src='https://ddragon.leagueoflegends.com/cdn/14.3.1/img/champion/{data['Perso'][val]}.png' class='img-fluid rounded' />"
-            f"  <p>{kda_str}</p>"
+            f"  <img src='https://ddragon.leagueoflegends.com/cdn/{version}/img/champion/{data['Perso'][val]}.png' "
+            f"       class='img-fluid rounded' style='width:80px;'>"
+            f"  <p class='m-0'>{kda_str}</p>"
+            f"  <div class='d-flex flex-wrap justify-content-center' id='game_{val}'></div>"
             f"</div>"
         )
+
+        # --- Items ---
+        for x in range(7):  # 0 à 6 (inclut trinket)
+            item_id = data[f"Item{x}"][val]
+
+            if item_id != "0":  # évite les slots vides
+                document.querySelector(f"#game_{val}").innerHTML += (
+                    f"<img src='https://ddragon.leagueoflegends.com/cdn/{version}/img/item/{item_id}.png' "
+                    f"     alt='item {x}' "
+                    f"     style='width:40px; margin:2px;'>"
+                )
+            else : 
+                document.querySelector(f"#game_{val}").innerHTML += (
+                    "<div style='width:40px;height:40px;margin:2px;"
+                    "background-color:#222;border:1px solid #555;border-radius:4px;'></div>"
+                )
 
 
 # ════════════════════════════════════════════════
