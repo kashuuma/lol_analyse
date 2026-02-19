@@ -1,32 +1,37 @@
 <!DOCTYPE html>
 <html data-bs-theme="dark">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Lol Analyse</title>
-<link rel="stylesheet" href="https://pyscript.net/releases/2026.1.1/core.css">
-<script type="module" src="https://pyscript.net/releases/2026.1.1/core.js"></script>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<style>
-  body { background-color: #1e1f22; }
-  .sidebar { background-color: #2b2d31; }
-  .card { background-color: #313338; border: none; }
-  .input-area { background-color: #383a40; border: none; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lol Analyse</title>
+
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.1.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2026.1.1/core.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    body        { background-color: #1e1f22; }
+    .sidebar    { background-color: #2b2d31; }
+    .card       { background-color: #313338; border: none; }
+    .input-area { background-color: #383a40; border: none; }
+  </style>
 </head>
 <body class="text-white">
 
-<!-- Layout principal style Discord -->
+<!-- ── Layout principal ── -->
 <div class="d-flex vh-100 overflow-hidden">
 
-  <!-- Sidebar -->
+  <!-- ── Sidebar ── -->
   <aside class="sidebar d-flex flex-column p-3 gap-3" style="width:240px; min-width:240px;">
+
+    <!-- Logo -->
     <div class="d-flex align-items-center gap-2 px-1 py-2 border-bottom border-secondary">
       <i class="bi bi-shield-fill fs-4 text-primary"></i>
       <span class="fw-bold fs-5">LoL Analyse</span>
     </div>
 
+    <!-- Navigation -->
     <nav class="d-flex flex-column gap-1">
       <span class="text-uppercase text-secondary fw-semibold mb-1" style="font-size:.7rem; letter-spacing:.08em;">Navigation</span>
       <a href="#" class="d-flex align-items-center gap-2 px-2 py-2 rounded text-white text-decoration-none bg-primary bg-opacity-25">
@@ -43,6 +48,7 @@
       </a>
     </nav>
 
+    <!-- Profil bas de sidebar -->
     <div class="mt-auto d-flex align-items-center gap-2 px-1 py-2 border-top border-secondary">
       <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center" style="width:32px;height:32px;">
         <i class="bi bi-person-fill text-white-50" style="font-size:.85rem;"></i>
@@ -52,9 +58,10 @@
         <div class="text-secondary" style="font-size:.7rem;">#0000</div>
       </div>
     </div>
+
   </aside>
 
-  <!-- Contenu principal -->
+  <!-- ── Contenu principal ── -->
   <main class="d-flex flex-column flex-grow-1 overflow-hidden">
 
     <!-- Topbar -->
@@ -67,47 +74,51 @@
 
     <!-- Zone scrollable -->
     <div class="flex-grow-1 overflow-y-auto p-4">
-      <!-- Carte de recherche -->
+
+      <!-- ── Carte de recherche (une seule) ── -->
       <div class="card rounded-3 p-4 mb-4 mx-auto" style="max-width:680px;">
+
         <h6 class="text-secondary text-uppercase fw-semibold mb-3" style="font-size:.75rem; letter-spacing:.08em;">
           <i class="bi bi-search me-1"></i> Recherche
         </h6>
-        <!-- Recherche -->
-<div class="card rounded-3 p-4 mb-4 mx-auto" style="max-width:680px;">
-  <h6 class="text-secondary text-uppercase fw-semibold mb-3" style="font-size:.75rem; letter-spacing:.08em;">
-    <i class="bi bi-search me-1"></i> Recherche
-  </h6>
-  <div class="input-group mb-3">
-    <span class="input-group-text input-area border-0 text-secondary">
-      <i class="bi bi-at"></i>
-    </span>
-    <input type="text" id="pseudo" class="form-control input-area border-0 text-white"
-           placeholder="pseudo#tag  (ex: Faker#KR1)" style="background-color:#383a40;">
-    <button class="btn btn-primary px-4 fw-semibold" type="button" id="chercher">
-      <i class="bi bi-arrow-right-circle-fill me-1"></i> Charger
-    </button>
-  </div>
 
-  <!-- Boutons d'analyse — désactivés jusqu'au chargement -->
-  <div class="d-flex gap-2">
-    <button class="btn btn-outline-primary btn-sm" id="btn-kda" disabled>
-      <i class="bi me-1"></i> KDA
-    </button>
-    <button class="btn btn-outline-success btn-sm" id="btn-winrate" disabled>
-      <i class="bi me-1"></i> Winrate
-    </button>
-    <button class="btn btn-outline-danger btn-sm" id="btn-lastgames" disabled>
-      <i class="bi me-1"></i> Last games
-    </button>
-  </div>
-</div>
-        <div class="form-text text-secondary mt-2" style="font-size:.75rem;">
+        <!-- Champ pseudo + bouton charger -->
+        <div class="input-group mb-2">
+          <span class="input-group-text input-area border-0 text-secondary">
+            <i class="bi bi-at"></i>
+          </span>
+          <input type="text" id="pseudo"
+                 class="form-control input-area border-0 text-white"
+                 placeholder="pseudo#tag  (ex: Faker#KR1)"
+                 style="background-color:#383a40;">
+          <button class="btn btn-primary px-4 fw-semibold" type="button" id="chercher">
+            <i class="bi bi-arrow-right-circle-fill me-1"></i> Charger
+          </button>
+        </div>
+
+        <!-- Aide format -->
+        <div class="form-text text-secondary mb-3" style="font-size:.75rem;">
           <i class="bi bi-info-circle me-1"></i>Format : pseudo<span class="text-primary">#</span>tag &mdash; ex : <code class="text-primary">Faker#KR1</code>
         </div>
+
+        <!-- Boutons d'analyse — désactivés jusqu'au chargement -->
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-primary btn-sm" id="btn-kda" disabled>
+            <i class="bi bi-scatter-chart-fill me-1"></i> KDA
+          </button>
+          <button class="btn btn-outline-success btn-sm" id="btn-winrate" disabled>
+            <i class="bi bi-pie-chart-fill me-1"></i> Winrate
+          </button>
+          <button class="btn btn-outline-danger btn-sm" id="btn-lastgames" disabled>
+            <i class="bi bi-controller-fill me-1"></i> Last games
+          </button>
+        </div>
+
       </div>
+      <!-- ── Fin carte de recherche ── -->
 
       <!-- Zone de résultats -->
-      <div id="output" class="d-flex align-items-center justify-content-center"></div>
+      <div id="output" class="mx-auto" style="max-width:680px;"></div>
 
       <!-- Placeholder état vide -->
       <div id="empty-state" class="text-center text-secondary py-5 mx-auto" style="max-width:400px;">
@@ -117,8 +128,9 @@
       </div>
 
     </div>
+    <!-- ── Fin zone scrollable ── -->
 
-    <!-- Barre du bas style Discord -->
+    <!-- Barre de statut bas de page -->
     <div class="d-flex align-items-center px-4 py-2 border-top border-secondary-subtle gap-3" style="background:#383a40; min-height:52px;">
       <span class="text-secondary" style="font-size:.75rem;">
         <i class="bi bi-circle-fill text-success me-1" style="font-size:.5rem;"></i>
@@ -132,17 +144,21 @@
     </div>
 
   </main>
+
 </div>
 
 <script type="py" src="./main.py" config="./pyscript.json"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
 <script>
-  const output = document.getElementById('output');
+  // Masque l'empty-state dès que #output contient du contenu
+  const output     = document.getElementById('output');
   const emptyState = document.getElementById('empty-state');
-  const observer = new MutationObserver(() => {
+  const observer   = new MutationObserver(() => {
     emptyState.style.display = output.innerHTML.trim() ? 'none' : 'block';
   });
   observer.observe(output, { childList: true, subtree: true });
 </script>
+
 </body>
 </html>
